@@ -1,0 +1,87 @@
+# VeriQuaes - configuracion del buscador (SearXNG)
+# Parte de la configuracion por defecto de SearXNG y cambia solo lo necesario.
+use_default_settings:
+  engines:
+    keep_only:
+      - duckduckgo
+      - brave
+      - bing
+      - qwant
+      - wikipedia
+      - wikidata
+      - brave.images
+      - bing images
+      - duckduckgo images
+      - brave.news
+      - bing news
+      - duckduckgo news
+      - brave.videos
+      - bing videos
+      - openstreetmap
+      - currency
+
+general:
+  debug: false
+  instance_name: "VeriQuaes"
+  privacypolicy_url: false
+  donation_url: false
+  # Wikipedia y OpenStreetMap exigen un contacto del sitio
+  contact_url: "https://veriquaes.com"
+  # sin estadisticas guardadas
+  enable_metrics: false
+
+brand:
+  # quita los enlaces a la documentacion/wiki/issues de SearXNG del pie
+  docs_url: ""
+  public_instances: ""
+  wiki_url: ""
+  issue_url: ""
+  new_issue_url: ""
+  custom:
+    links:
+      Inicio: "https://veriquaes.com"
+
+search:
+  safe_search: 1
+  autocomplete: "duckduckgo"
+  autocomplete_min: 3
+  default_lang: "auto"
+  formats:
+    - html
+
+server:
+  # secret_key y base_url se cargan desde variables de entorno en Render:
+  #   SEARXNG_SECRET   y   SEARXNG_BASE_URL
+  secret_key: "se-reemplaza-por-SEARXNG_SECRET"
+  limiter: false
+  public_instance: false
+  # las imagenes pasan por nuestro servidor: los sitios no ven la IP del usuario
+  image_proxy: true
+  method: "GET"
+
+ui:
+  default_locale: "es"
+  query_in_title: false
+  infinite_scroll: false
+  center_alignment: true
+  theme_args:
+    simple_style: dark
+  url_formatting: pretty
+  results_on_new_tab: false
+
+# sin registros de busquedas
+outgoing:
+  request_timeout: 4.0
+  max_request_timeout: 8.0
+  pool_connections: 50
+  pool_maxsize: 10
+
+engines:
+  - name: duckduckgo
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: qwant
+    disabled: false

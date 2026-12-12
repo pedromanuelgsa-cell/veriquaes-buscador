@@ -1,0 +1,65 @@
+/* ===== VeriQuaes: tema oscuro y dorado ===== */
+:root, :root.theme-dark, :root.theme-auto, :root.theme-black {
+  --color-base-font: #efe6d2;
+  --color-base-background: #07080b;
+  --color-base-background-mobile: #07080b;
+  --color-url-font: #f6dd8a;
+  --color-url-visited-font: #c9a24a;
+  --color-header-background: #0b0c10;
+  --color-header-border: rgba(212,175,55,.28);
+  --color-footer-background: #0b0c10;
+  --color-footer-border: rgba(212,175,55,.28);
+  --color-sidebar-border: rgba(212,175,55,.28);
+  --color-sidebar-font: #efe6d2;
+  --color-sidebar-background: #0e1015;
+  --color-backtotop-font: #d4af37;
+  --color-backtotop-border: rgba(212,175,55,.28);
+  --color-backtotop-background: #0e1015;
+  --color-btn-background: #d4af37;
+  --color-btn-font: #07080b;
+  --color-search-border: rgba(212,175,55,.45);
+  --color-search-shadow: 0 0 18px rgba(212,175,55,.15);
+  --color-search-background: #0e1015;
+  --color-search-font: #efe6d2;
+  --color-search-background-hover: #d4af37;
+  --color-categories-item-selected-font: #f6dd8a;
+  --color-categories-item-border-selected: #d4af37;
+  --color-autocomplete-font: #efe6d2;
+  --color-autocomplete-border: rgba(212,175,55,.45);
+  --color-autocomplete-background: #0e1015;
+  --color-autocomplete-background-hover: #1a1c22;
+  --color-answer-font: #efe6d2;
+  --color-answer-background: #0e1015;
+  --color-result-background: #0b0c10;
+  --color-result-border: rgba(212,175,55,.18);
+  --color-result-url-font: #a59c88;
+  --color-result-link-font: #f6dd8a;
+  --color-result-link-font-highlight: #ffffff;
+  --color-result-link-visited-font: #c9a24a;
+  --color-result-description-highlight-font: #ffffff;
+  --color-result-publishdate-font: #a59c88;
+  --color-result-engines-font: #8a806c;
+  --color-result-vim-selected: #14161c;
+  --color-result-vim-arrow: #d4af37;
+  --color-toolkit-checkbox-onoff-on-mark-background: #d4af37;
+  --color-toolkit-checkbox-input-border: #d4af37;
+  --color-toolkit-select-background: #0e1015;
+  --color-toolkit-dialog-background: #0e1015;
+  --color-toolkit-engine-tooltip-background: #0e1015;
+}
+
+/* portada: nombre en dorado en lugar del logo de SearXNG */
+.index .title { background: none !important; min-height: 0; margin: 2rem auto 2.5rem; }
+.index h1 {
+  visibility: visible !important;
+  font-size: 3.2em; letter-spacing: .18em; font-weight: 700; margin: 0;
+  background: linear-gradient(180deg, #f6dd8a, #d4af37 55%, #8a6a1c);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.index .title::after {
+  content: "No te rastreamos. No te manipulamos. Busca sin límites.";
+  display: block; margin-top: .8rem; color: #a59c88; font-size: .95rem; letter-spacing: .02em;
+}
+@media screen and (max-width: 79.75em) { .index h1 { font-size: 2.2em; } }
+#search_logo svg { width: 34px; height: 34px; }
+a:hover { color: #ffffff; }
