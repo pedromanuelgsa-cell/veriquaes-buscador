@@ -292,7 +292,7 @@
 
   var items = [];
   function collect() {
-    var arts = urls.querySelectorAll(':scope > article.result');
+    var arts = urls.querySelectorAll('article.result');
     items = [];
     for (var i = 0; i < arts.length; i++) {
       var a = arts[i];
