@@ -464,13 +464,23 @@
     }
   }
 
+  var started = false;
   function start() {
     try {
       collect();
-      if (!items.length) return;
-      panel();
+      if (!items.length) { if (window.console) console.info('VeriQuaes algoritmo: sin resultados para analizar'); return; }
+      if (!started) { panel(); started = true; }
       apply();
-    } catch (e) { if (window.console) console.warn('VeriQuaes algoritmo:', e); }
+    } catch (e) { if (window.console) console.error('VeriQuaes algoritmo:', e); }
   }
-  getDB(start);
+  // primero se muestra todo con los datos propios; cuando llega la lista de rastreadores, se actualiza
+  function boot() {
+    start();
+    getDB(function () {
+      if (!started) return;
+      items.forEach(function (it) { var d = dbOf(it.host); it.trk = d ? d[0] : null; it.type = typeOf(it.host, d, it.url); });
+      apply();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
