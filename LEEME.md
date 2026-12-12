@@ -2,19 +2,23 @@
 
 Archivos para levantar el buscador propio de VeriQuaes en Render (plan gratis, sin tarjeta).
 
-- `Dockerfile`: toma la imagen oficial de SearXNG y le pone la marca VeriQuaes.
+- `Dockerfile`: toma SearXNG (versión fija) y le pone la marca VeriQuaes.
 - `settings.yml`: configuración (nombre, español, tema oscuro, sin estadísticas, motores elegidos).
-- `veriquaes.css`: colores oscuro y dorado.
+- `veriquaes.css`: colores oscuro y dorado + estilos de "Tu algoritmo" y la etiqueta de verdad.
+- `vq-verdad.js`: **Tu algoritmo** (perillas para ordenar los resultados) y **Etiqueta de verdad**
+  (rastreadores externos, tipo de sitio, dueño, fecha, aviso de enlaces publicitarios, "¿Por qué acá?").
+  Funciona 100 % en el navegador de cada persona: los ajustes se guardan en su `localStorage`
+  y no se envían a ningún lado. Si este archivo fallara, la búsqueda sigue funcionando igual.
+- `vq-datos.txt`: rastreadores y categoría de ~14.000 sitios.
+  Fuente: WhoTracks.me (Ghostery), datos de 2026-11, licencia CC BY 4.0 (https://whotracks.me).
+  Para actualizar: bajar `sites.csv` (global) y `site_categories.csv` del mes nuevo y regenerar con `build_datos.py`.
 - `logo-vq.svg`, `favicon.svg`: logo VQ dorado.
 
 ## Variables de entorno en Render
-- `SEARXNG_SECRET`: una clave larga al azar (la genera Claude).
+- `SEARXNG_SECRET`: una clave larga al azar.
 - `SEARXNG_BASE_URL`: `https://buscar.veriquaes.com/`
 
-## Dominio
-En Namecheap > Advanced DNS: registro CNAME, Host `buscar`, Value `<tu-servicio>.onrender.com`.
-
 ## Notas
-- Plan gratis de Render: se duerme tras 15 min sin visitas (la primera búsqueda tarda ~1 min). Se evita con un "ping" gratis cada 10 min (cron-job.org).
+- Plan gratis de Render: se duerme tras 15 min sin visitas; un ping de cron-job.org cada 10 min lo evita.
 - SearXNG no guarda búsquedas ni registros de usuarios. Licencia AGPL-3.0: se mantiene el "Powered by SearXNG" del pie.
-- Probado: la imagen se construye y arranca usando ~85 MB de RAM (Render gratis da 512 MB).
+- Probado: arranca usando ~96 MB de RAM (Render gratis da 512 MB). Las perillas no agregan carga al servidor.

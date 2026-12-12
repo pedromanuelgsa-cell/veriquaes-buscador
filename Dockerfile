@@ -1,5 +1,7 @@
 # VeriQuaes - buscador propio basado en SearXNG (AGPL-3.0)
-FROM docker.io/searxng/searxng:latest
+# Version fija de SearXNG: asi un cambio de ellos no rompe el buscador.
+# Para actualizar mas adelante: cambiar la fecha por una mas nueva.
+FROM docker.io/searxng/searxng:2026.12.12-24d2ed53d
 
 # Configuracion propia
 COPY settings.yml /etc/searxng/settings.yml
@@ -8,6 +10,9 @@ COPY settings.yml /etc/searxng/settings.yml
 COPY veriquaes.css /tmp/veriquaes.css
 COPY logo-vq.svg /tmp/logo-vq.svg
 COPY favicon.svg /tmp/favicon.svg
+
+# Tu algoritmo + Etiqueta de verdad (funciona en el navegador de cada persona)
+COPY vq-verdad.js vq-datos.txt /tmp/
 
 RUN set -eux; \
     S=/usr/local/searxng/searx; \
@@ -20,6 +25,9 @@ RUN set -eux; \
     cp /tmp/logo-vq.svg $T/searxng-wordmark.min.svg; \
     cp /tmp/logo-vq.svg $ST/img/searxng.svg; \
     cp /tmp/favicon.svg $ST/img/favicon.svg; \
+    sed -i 's|</head>|  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-verdad.js'"'"') }}"></script>\n</head>|' $T/base.html; \
+    cp /tmp/vq-verdad.js /tmp/vq-datos.txt $ST/; \
+    gzip -9 -k -f $ST/vq-verdad.js; gzip -9 -k -f $ST/vq-datos.txt; \
     for f in $ST/sxng-ltr.min.css $ST/sxng-rtl.min.css; do cat /tmp/veriquaes.css >> $f; done; \
     rm -f $ST/sxng-ltr.min.css.gz $ST/sxng-ltr.min.css.br $ST/sxng-rtl.min.css.gz $ST/sxng-rtl.min.css.br \
           $ST/img/searxng.svg.gz $ST/img/searxng.svg.br $ST/img/favicon.svg.gz $ST/img/favicon.svg.br; \
