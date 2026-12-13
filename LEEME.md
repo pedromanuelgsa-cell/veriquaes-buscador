@@ -9,6 +9,10 @@ Archivos para levantar el buscador propio de VeriQuaes en Render (plan gratis, s
   (rastreadores externos, tipo de sitio, dueño, fecha, aviso de enlaces publicitarios, "¿Por qué acá?").
   Funciona 100 % en el navegador de cada persona: los ajustes se guardan en su `localStorage`
   y no se envían a ningún lado. Si este archivo fallara, la búsqueda sigue funcionando igual.
+- `vq-ia.js`: recuadro **Respuesta IA VQ** arriba de los resultados. Solo se activa si la persona lo toca (o si eligió
+  "Responder sola en cada búsqueda"). Abre `https://veriquaes.com/ia-vq/caja.html` en un recuadro y le pasa la búsqueda y los
+  primeros resultados por mensaje interno (no por la dirección). La IA corre en el equipo de la persona (WebGPU), con el modelo
+  descargado una sola vez para el sitio y el buscador. Necesita que el sitio con IA VQ ya esté publicado en veriquaes.com.
 - `vq-datos.txt`: rastreadores y categoría de ~14.000 sitios.
   Fuente: WhoTracks.me (Ghostery), datos de 2026-11, licencia CC BY 4.0 (https://whotracks.me).
   Para actualizar: bajar `sites.csv` (global) y `site_categories.csv` del mes nuevo y regenerar con `build_datos.py`.

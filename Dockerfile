@@ -14,6 +14,9 @@ COPY favicon.svg /tmp/favicon.svg
 # Tu algoritmo + Etiqueta de verdad (funciona en el navegador de cada persona)
 COPY vq-verdad.js vq-datos.txt /tmp/
 
+# Respuesta IA VQ: recuadro opcional; la IA corre en el equipo de cada persona (desde veriquaes.com)
+COPY vq-ia.js /tmp/
+
 RUN set -eux; \
     S=/usr/local/searxng/searx; \
     T=$S/templates/simple; \
@@ -25,9 +28,9 @@ RUN set -eux; \
     cp /tmp/logo-vq.svg $T/searxng-wordmark.min.svg; \
     cp /tmp/logo-vq.svg $ST/img/searxng.svg; \
     cp /tmp/favicon.svg $ST/img/favicon.svg; \
-    sed -i 's|</head>|  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-verdad.js'"'"') }}"></script>\n</head>|' $T/base.html; \
-    cp /tmp/vq-verdad.js /tmp/vq-datos.txt $ST/; \
-    gzip -9 -k -f $ST/vq-verdad.js; gzip -9 -k -f $ST/vq-datos.txt; \
+    sed -i 's|</head>|  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-verdad.js'"'"') }}"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-ia.js'"'"') }}"></script>\n</head>|' $T/base.html; \
+    cp /tmp/vq-verdad.js /tmp/vq-datos.txt /tmp/vq-ia.js $ST/; \
+    gzip -9 -k -f $ST/vq-verdad.js; gzip -9 -k -f $ST/vq-ia.js; gzip -9 -k -f $ST/vq-datos.txt; \
     for f in $ST/sxng-ltr.min.css $ST/sxng-rtl.min.css; do cat /tmp/veriquaes.css >> $f; done; \
     rm -f $ST/sxng-ltr.min.css.gz $ST/sxng-ltr.min.css.br $ST/sxng-rtl.min.css.gz $ST/sxng-rtl.min.css.br \
           $ST/img/searxng.svg.gz $ST/img/searxng.svg.br $ST/img/favicon.svg.gz $ST/img/favicon.svg.br; \

@@ -94,3 +94,11 @@ a:hover { color: #ffffff; }
 .vq-detail p { margin: .25rem 0; }
 .vq-notice { font-size: .85rem; color: #a59c88; text-align: center; }
 :root.theme-light .vq-panel, :root.theme-light .vq-btn, :root.theme-light .vq-detail { background: #fffaf0; color: #3a3220; }
+
+/* ---- Respuesta IA VQ (vq-ia.js) ---- */
+.vq-ia{margin:0 0 1rem}
+.vq-ia-btn{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;width:100%;text-align:start;cursor:pointer;border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:.7rem 1rem;background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(212,175,55,.02));color:#f0d77a;font:inherit}
+.vq-ia-btn b{font-weight:700}
+.vq-ia-btn span{color:#a99f88;font-size:.9em}
+.vq-ia-btn:hover,.vq-ia-btn:focus-visible{border-color:#f0d77a;outline:none;background:rgba(212,175,55,.14)}
+.vq-ia-frame{display:block;width:100%;border:0;background:transparent;color-scheme:normal;transition:height .15s}
