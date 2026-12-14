@@ -7,6 +7,8 @@ use_default_settings:
       - brave
       - bing
       - qwant
+      - yahoo
+      - google
       - wikipedia
       - wikidata
       - brave.images
@@ -70,11 +72,12 @@ ui:
   results_on_new_tab: false
 
 # sin registros de busquedas
+# tiempos cortos: si un motor tarda, se responde con los demas y no se cuelga la pagina
 outgoing:
-  request_timeout: 4.0
-  max_request_timeout: 8.0
-  pool_connections: 50
-  pool_maxsize: 10
+  request_timeout: 2.5
+  max_request_timeout: 5.0
+  pool_connections: 100
+  pool_maxsize: 20
 
 engines:
   - name: duckduckgo
@@ -84,4 +87,10 @@ engines:
   - name: bing
     disabled: false
   - name: qwant
+    disabled: false
+  # respaldo: mas motores para no depender de uno solo
+  # (si alguno bloquea al servidor, SearXNG lo pausa solo y sigue con los demas)
+  - name: yahoo
+    disabled: false
+  - name: google
     disabled: false

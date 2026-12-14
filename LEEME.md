@@ -13,6 +13,8 @@ Archivos para levantar el buscador propio de VeriQuaes en Render (plan gratis, s
   "Responder sola en cada búsqueda"). Abre `https://veriquaes.com/ia-vq/caja.html` en un recuadro y le pasa la búsqueda y los
   primeros resultados por mensaje interno (no por la dirección). La IA corre en el equipo de la persona (WebGPU), con el modelo
   descargado una sola vez para el sitio y el buscador. Necesita que el sitio con IA VQ ya esté publicado en veriquaes.com.
+- `vq-respaldo.js`: si una búsqueda vuelve sin resultados (motores caídos o saturados), a los 3 segundos sigue sola en
+  Brave Search (sin rastreo), con un aviso discreto y un botón "Quedarme". Corre solo en el navegador.
 - `vq-datos.txt`: rastreadores y categoría de ~14.000 sitios.
   Fuente: WhoTracks.me (Ghostery), datos de 2026-11, licencia CC BY 4.0 (https://whotracks.me).
   Para actualizar: bajar `sites.csv` (global) y `site_categories.csv` del mes nuevo y regenerar con `build_datos.py`.
@@ -23,6 +25,8 @@ Archivos para levantar el buscador propio de VeriQuaes en Render (plan gratis, s
 - `SEARXNG_BASE_URL`: `https://buscar.veriquaes.com/`
 
 ## Notas
+- Para no trabarse con mucho tráfico: motores de respaldo (Yahoo y Google además de Bing, DuckDuckGo, Brave, Qwant), tiempo máximo
+  por motor 2,5 s (5 s tope) y 16 búsquedas a la vez (`GRANIAN_BLOCKING_THREADS`). Si un motor bloquea al servidor, SearXNG lo pausa solo.
 - Plan gratis de Render: se duerme tras 15 min sin visitas; un ping de cron-job.org cada 10 min lo evita.
 - SearXNG no guarda búsquedas ni registros de usuarios. Licencia AGPL-3.0: se mantiene el "Powered by SearXNG" del pie.
 - Probado: arranca usando ~96 MB de RAM (Render gratis da 512 MB). Las perillas no agregan carga al servidor.

@@ -102,3 +102,7 @@ a:hover { color: #ffffff; }
 .vq-ia-btn span{color:#a99f88;font-size:.9em}
 .vq-ia-btn:hover,.vq-ia-btn:focus-visible{border-color:#f0d77a;outline:none;background:rgba(212,175,55,.14)}
 .vq-ia-frame{display:block;width:100%;border:0;background:transparent;color-scheme:normal;transition:height .15s}
+
+/* Respaldo automatico: aviso discreto cuando la busqueda sigue en Brave */
+.vq-respaldo{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(92vw,560px);padding:10px 16px;border-radius:12px;background:rgba(20,16,8,.94);color:#f3e2a6;border:1px solid rgba(214,178,94,.45);font-size:14px;line-height:1.4;text-align:center;z-index:9999;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.vq-respaldo button{margin-inline-start:8px;background:none;border:1px solid rgba(214,178,94,.6);color:#f3e2a6;border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit}
