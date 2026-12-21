@@ -17,6 +17,10 @@ use_default_settings:
       - brave.news
       - bing news
       - duckduckgo news
+      - google news
+      - qwant news
+      - wikinews
+      - reuters
       - brave.videos
       - bing videos
       - openstreetmap
@@ -93,4 +97,13 @@ engines:
   - name: yahoo
     disabled: false
   - name: google
+    disabled: false
+  # noticias: mas fuentes porque Brave y DuckDuckGo suelen bloquear la IP del servidor
+  - name: google news
+    disabled: false
+  - name: qwant news
+    disabled: false
+  - name: wikinews
+    disabled: false
+  - name: reuters
     disabled: false

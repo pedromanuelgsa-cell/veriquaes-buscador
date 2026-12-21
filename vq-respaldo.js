@@ -30,3 +30,26 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
+
+// Noticias con pocos resultados: aviso con enlace (sin redirigir) a Brave News.
+(function () {
+  function noticias() {
+    var p = new URLSearchParams(location.search);
+    if (!/\/search/.test(location.pathname) || !/news/.test(p.get('categories') || '')) return;
+    var q = (p.get('q') || '').trim(); if (!q) return;
+    if (document.querySelectorAll('article.result').length >= 5) return;
+    var L = (document.documentElement.lang || 'es').slice(0, 2);
+    var T = { es: ['Pocas noticias por ahora. Probá también en Brave News (sin rastreo):', 'Ver en Brave News'],
+              fr: ['Peu d’actualités pour l’instant. Essayez aussi Brave News (sans pistage) :', 'Voir sur Brave News'],
+              pt: ['Poucas notícias por enquanto. Tente também no Brave News (sem rastreio):', 'Ver no Brave News'],
+              de: ['Noch wenige Nachrichten. Probiere auch Brave News (ohne Tracking):', 'Auf Brave News ansehen'],
+              ar: ['أخبار قليلة حاليًا. جرّب أيضًا Brave News (بدون تتبّع):', 'عرض في Brave News'] }[L] ||
+            ['Few news results for now. Also try Brave News (tracker-free):', 'Open Brave News'];
+    var d = document.createElement('div'); d.className = 'vq-respaldo'; d.setAttribute('role', 'status');
+    var t = document.createElement('span'); t.textContent = T[0] + ' ';
+    var a = document.createElement('a'); a.href = 'https://search.brave.com/news?q=' + encodeURIComponent(q);
+    a.textContent = T[1]; a.rel = 'noopener noreferrer';
+    d.appendChild(t); d.appendChild(a); document.body.appendChild(d);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', noticias); else noticias();
+})();
