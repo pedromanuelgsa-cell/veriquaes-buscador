@@ -1,0 +1,41 @@
+# VeriQuaes - buscador propio en servidor propio (SearXNG + Caddy con HTTPS automatico)
+services:
+  searxng:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: vq-searxng
+    restart: unless-stopped
+    environment:
+      - SEARXNG_SECRET=${SEARXNG_SECRET}
+      - SEARXNG_BASE_URL=https://${DOMINIO}/
+    expose:
+      - "8080"
+    mem_limit: 600m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  caddy:
+    image: docker.io/library/caddy:2
+    container_name: vq-caddy
+    restart: unless-stopped
+    depends_on:
+      - searxng
+    environment:
+      - DOMINIO=${DOMINIO}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+volumes:
+  caddy_data:
+  caddy_config:

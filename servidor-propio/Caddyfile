@@ -1,0 +1,15 @@
+{$DOMINIO} {
+	encode zstd gzip
+	reverse_proxy searxng:8080 {
+		header_up X-Real-IP {remote_host}
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	# sin registros de visitas (privacidad)
+	log {
+		output discard
+	}
+}
