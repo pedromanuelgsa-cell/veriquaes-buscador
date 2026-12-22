@@ -6,17 +6,20 @@
     if (!/\/search/.test(location.pathname)) return;
     var q = (new URLSearchParams(location.search).get('q') || (document.querySelector('input[name=q]') || {}).value || '').trim();
     if (!q || /^!/.test(q)) return;            // los !atajos de SearXNG se respetan
-    if (document.querySelector('article.result, .infobox, .answer')) return; // hay resultados: nada que hacer
-    var L = (document.documentElement.lang || 'es').slice(0, 2);
+    // Con resultados web, o una respuesta directa (ej. cambio de moneda), nada que hacer.
+    // Una ficha de Wikipedia sola no alcanza: igual se sigue en Brave.
+    if (document.querySelector('article.result, .answer')) return;
+    // El aviso va en el idioma del navegador: la interfaz sale siempre en español por defecto.
+    var L = (navigator.language || document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
     var M = {
-      es: ['Nuestros motores no respondieron a tiempo. Seguimos tu búsqueda en Brave Search, también sin rastreo…', 'Quedarme'],
-      en: ['Our engines did not answer in time. Continuing your search on Brave Search, also tracker-free…', 'Stay here'],
-      fr: ['Nos moteurs n’ont pas répondu à temps. Nous poursuivons votre recherche sur Brave Search, également sans pistage…', 'Rester ici'],
-      pt: ['Nossos motores não responderam a tempo. Seguimos sua busca no Brave Search, também sem rastreio…', 'Ficar aqui'],
-      de: ['Unsere Suchdienste haben nicht rechtzeitig geantwortet. Wir setzen deine Suche bei Brave Search fort, ebenfalls ohne Tracking…', 'Hierbleiben'],
-      ar: ['لم تستجب محرّكاتنا في الوقت المناسب. نكمل بحثك في Brave Search، ومن دون تتبّع أيضًا…', 'البقاء هنا']
+      es: ['No tenemos buenos resultados propios ahora. Seguimos en Brave Search: tu navegador se conecta directo con Brave…', 'Quedarme'],
+      en: ['We have no good results of our own right now. Continuing on Brave Search: your browser connects directly to Brave…', 'Stay here'],
+      fr: ['Nous n’avons pas de bons résultats pour le moment. Suite sur Brave Search : votre navigateur se connecte directement à Brave…', 'Rester ici'],
+      pt: ['Não temos bons resultados próprios agora. Seguimos no Brave Search: seu navegador se conecta direto ao Brave…', 'Ficar aqui'],
+      de: ['Wir haben gerade keine guten eigenen Ergebnisse. Weiter bei Brave Search: Dein Browser verbindet sich direkt mit Brave…', 'Hierbleiben'],
+      ar: ['ليست لدينا نتائج جيدة الآن. نتابع في Brave Search: يتصل متصفحك مباشرةً بـ Brave…', 'البقاء هنا']
     }[L] || null;
-    if (!M) M = ['Our engines did not answer in time. Continuing your search on Brave Search, also tracker-free…', 'Stay here'];
+    if (!M) M = ['We have no good results of our own right now. Continuing on Brave Search: your browser connects directly to Brave…', 'Stay here'];
     var cat = (new URLSearchParams(location.search).get('categories') || '').split(',')[0];
     var ruta = { images: 'images', videos: 'videos', news: 'news' }[cat] || 'search';
     var url = 'https://search.brave.com/' + ruta + '?q=' + encodeURIComponent(q);
@@ -26,7 +29,7 @@
     var b = document.createElement('button'); b.type = 'button'; b.textContent = M[1];
     d.appendChild(t); d.appendChild(b);
     document.body.appendChild(d);
-    var reloj = setTimeout(function () { location.href = url; }, 1500);
+    var reloj = setTimeout(function () { location.replace(url); }, 1500);
     b.addEventListener('click', function () { clearTimeout(reloj); d.remove(); });
     addEventListener('pagehide', function () { clearTimeout(reloj); });
   }
@@ -39,7 +42,8 @@
     var p = new URLSearchParams(location.search);
     if (!/\/search/.test(location.pathname) || !/news/.test(p.get('categories') || '')) return;
     var q = (p.get('q') || '').trim(); if (!q) return;
-    if (document.querySelectorAll('article.result').length >= 5) return;
+    var n = document.querySelectorAll('article.result').length;
+    if (!n || n >= 5) return;                   // con 0 ya deriva el respaldo de arriba
     var L = (document.documentElement.lang || 'es').slice(0, 2);
     var T = { es: ['Pocas noticias por ahora. Probá también en Brave News (sin rastreo):', 'Ver en Brave News'],
               fr: ['Peu d’actualités pour l’instant. Essayez aussi Brave News (sans pistage) :', 'Voir sur Brave News'],
