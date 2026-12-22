@@ -5,22 +5,17 @@ use_default_settings:
     keep_only:
       - duckduckgo
       - brave
-      - bing
       - qwant
-      - yahoo
       - wikipedia
       - wikidata
       - brave.images
-      - bing images
       - duckduckgo images
       - brave.news
-      - bing news
       - duckduckgo news
       - qwant news
       - wikinews
       - reuters
       - brave.videos
-      - bing videos
       - openstreetmap
       - currency
 
@@ -82,26 +77,20 @@ outgoing:
   pool_maxsize: 20
 
 engines:
-  # PESOS (22 dic): Bing y Yahoo (que usa Bing) devolvian resultados de la PRIMERA palabra
-  # nomas (ej. "best privacy tips" -> Best Buy) y, como coincidian entre si, ganaban el primer lugar.
-  # Brave/DuckDuckGo/Qwant entienden la frase completa: pesan mas. Bing y Yahoo quedan de relleno.
+  # 22 dic: Bing y Yahoo (que usa Bing) QUITADOS: desde la IP del servidor devolvian resultados falsos
+  # (solo la primera palabra en ingles; en frances turismo, bolsa e incluso porno). Mejor nada que basura:
+  # si no hay resultados, vq-respaldo.js sigue la busqueda en Brave Search.
   - name: duckduckgo
     disabled: false
     weight: 2.0
   - name: brave
     disabled: false
     weight: 3.0
-  - name: bing
-    disabled: false
-    weight: 0.3
   - name: qwant
     disabled: false
     weight: 2.0
   # respaldo: mas motores para no depender de uno solo
   # (si alguno bloquea al servidor, SearXNG lo pausa solo y sigue con los demas)
-  - name: yahoo
-    disabled: false
-    weight: 0.2
   # noticias: mas fuentes porque Brave y DuckDuckGo suelen bloquear la IP del servidor
   # (sin Google: ni buscador ni noticias consultan a Google)
   - name: qwant news

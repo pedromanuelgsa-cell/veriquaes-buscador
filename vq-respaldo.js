@@ -1,6 +1,6 @@
 // VeriQuaes: respaldo automático dentro del buscador (14 dic 2026).
 // Si una búsqueda vuelve sin resultados (motores caídos o saturados), sigue sola en Brave Search
-// a los 3 segundos, con un aviso discreto y un botón para quedarse. Corre solo en el navegador.
+// a los 1,5 segundos, con un aviso discreto y un botón para quedarse. Corre solo en el navegador.
 (function () {
   function iniciar() {
     if (!/\/search/.test(location.pathname)) return;
@@ -17,14 +17,16 @@
       ar: ['لم تستجب محرّكاتنا في الوقت المناسب. نكمل بحثك في Brave Search، ومن دون تتبّع أيضًا…', 'البقاء هنا']
     }[L] || null;
     if (!M) M = ['Our engines did not answer in time. Continuing your search on Brave Search, also tracker-free…', 'Stay here'];
-    var url = 'https://search.brave.com/search?q=' + encodeURIComponent(q);
+    var cat = (new URLSearchParams(location.search).get('categories') || '').split(',')[0];
+    var ruta = { images: 'images', videos: 'videos', news: 'news' }[cat] || 'search';
+    var url = 'https://search.brave.com/' + ruta + '?q=' + encodeURIComponent(q);
     var d = document.createElement('div');
     d.className = 'vq-respaldo'; d.setAttribute('role', 'status');
     var t = document.createElement('span'); t.textContent = M[0] + ' ';
     var b = document.createElement('button'); b.type = 'button'; b.textContent = M[1];
     d.appendChild(t); d.appendChild(b);
     document.body.appendChild(d);
-    var reloj = setTimeout(function () { location.href = url; }, 3000);
+    var reloj = setTimeout(function () { location.href = url; }, 1500);
     b.addEventListener('click', function () { clearTimeout(reloj); d.remove(); });
     addEventListener('pagehide', function () { clearTimeout(reloj); });
   }
