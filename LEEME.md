@@ -13,8 +13,13 @@ Archivos para levantar el buscador propio de VeriQuaes en Render (plan gratis, s
   "Responder sola en cada búsqueda"). Abre `https://veriquaes.com/ia-vq/caja.html` en un recuadro y le pasa la búsqueda y los
   primeros resultados por mensaje interno (no por la dirección). La IA corre en el equipo de la persona (WebGPU), con el modelo
   descargado una sola vez para el sitio y el buscador. Necesita que el sitio con IA VQ ya esté publicado en veriquaes.com.
-- `vq-respaldo.js`: si una búsqueda vuelve sin resultados (motores caídos o saturados), a los 3 segundos sigue sola en
-  Brave Search (sin rastreo), con un aviso discreto y un botón "Quedarme". Corre solo en el navegador.
+- `vq-respaldo.js`: si no hay resultados web, alrededor de un segundo después sigue en Brave Search, con un aviso y un botón
+  "Quedarme". Ahí Brave ve la búsqueda y la IP. Corre solo en el navegador.
+- `vq-indice.js`: antes de seguir a Brave, prueba con el **índice propio en español** (indice.veriquaes.com). Si está apagado, falla o
+  tarda más de 3 segundos, todo sigue como siempre. Para sacarlo del todo: `ACTIVO = false`.
+- `indice/`, `wrangler.jsonc`, `package.json`: el índice, que publica **Cloudflare** (Render no los usa). `indice/preparar.sh` baja los datos de
+  la rama `indice-datos`. Se enciende con la variable `ACTIVO = si` del Worker y se apaga con `no`. Al cambiar algo de `indice/codigo/`,
+  cambiar también la versión (`V` en preparar.sh y `VERSION` en worker.js): los navegadores guardan esos archivos 30 días.
 - `vq-datos.txt`: rastreadores y categoría de ~14.000 sitios.
   Fuente: WhoTracks.me (Ghostery), datos de 2026-11, licencia CC BY 4.0 (https://whotracks.me).
   Para actualizar: bajar `sites.csv` (global) y `site_categories.csv` del mes nuevo y regenerar con `build_datos.py`.

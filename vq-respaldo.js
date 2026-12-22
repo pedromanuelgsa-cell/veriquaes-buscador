@@ -39,7 +39,9 @@
     b.addEventListener('click', function () { clearTimeout(reloj); d.remove(); });
     addEventListener('pagehide', function () { clearTimeout(reloj); });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+  // Primero el índice propio (vq-indice.js): si mostró resultados, acá no hay nada que hacer. Si no está, falla o tarda, a Brave.
+  function empezar() { Promise.resolve(window.vqIndice).then(function (propio) { if (propio !== true) iniciar(); }, iniciar); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', empezar); else empezar();
 })();
 
 // Noticias con pocos resultados: aviso con enlace (sin redirigir) a Brave News.

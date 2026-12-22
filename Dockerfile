@@ -20,6 +20,9 @@ COPY vq-ia.js /tmp/
 # Respaldo: si una busqueda vuelve vacia (motores caidos), sigue sola en Brave Search
 COPY vq-respaldo.js /tmp/
 
+# Resultados propios: consulta el indice en indice.veriquaes.com desde el navegador
+COPY vq-indice.js /tmp/
+
 # Privacidad en los registros: limpia textos buscados e IPs de cada linea de log.
 # SearXNG corre en su propio entorno (.venv), asi que se instala en todos los site-packages.
 COPY vq_logfilter.py /tmp/vq_logfilter.py
@@ -41,13 +44,15 @@ RUN set -eux; \
     cp /tmp/logo-vq.svg $T/searxng-wordmark.min.svg; \
     cp /tmp/logo-vq.svg $ST/img/searxng.svg; \
     cp /tmp/favicon.svg $ST/img/favicon.svg; \
-    sed -i 's|</head>|  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-verdad.js'"'"') }}"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-ia.js'"'"') }}"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-respaldo.js'"'"') }}"></script>\n</head>|' $T/base.html; \
-    cp /tmp/vq-verdad.js /tmp/vq-datos.txt /tmp/vq-ia.js /tmp/vq-respaldo.js $ST/; \
-    gzip -9 -k -f $ST/vq-verdad.js; gzip -9 -k -f $ST/vq-ia.js; gzip -9 -k -f $ST/vq-respaldo.js; gzip -9 -k -f $ST/vq-datos.txt; \
+    sed -i 's|</head>|  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-verdad.js'"'"') }}?v=20261222b"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-ia.js'"'"') }}?v=20261222b"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-indice.js'"'"') }}?v=20261222b"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-respaldo.js'"'"') }}?v=20261222b"></script>\n</head>|' $T/base.html; \
+    cp /tmp/vq-verdad.js /tmp/vq-datos.txt /tmp/vq-ia.js /tmp/vq-indice.js /tmp/vq-respaldo.js $ST/; \
+    gzip -9 -k -f $ST/vq-verdad.js; gzip -9 -k -f $ST/vq-ia.js; gzip -9 -k -f $ST/vq-indice.js; gzip -9 -k -f $ST/vq-respaldo.js; gzip -9 -k -f $ST/vq-datos.txt; \
     for f in $ST/sxng-ltr.min.css $ST/sxng-rtl.min.css; do cat /tmp/veriquaes.css >> $f; done; \
     rm -f $ST/sxng-ltr.min.css.gz $ST/sxng-ltr.min.css.br $ST/sxng-rtl.min.css.gz $ST/sxng-rtl.min.css.br \
           $ST/img/searxng.svg.gz $ST/img/searxng.svg.br $ST/img/favicon.svg.gz $ST/img/favicon.svg.br; \
     chown -R 977:977 /etc/searxng
+
+# Al cambiar un vq-*.js: cambiar tambien ?v= arriba, para que nadie use la copia vieja guardada en su navegador.
 
 # Escuchar en IPv4 (algunos hostings no tienen IPv6 interno). Puerto 8080.
 # Mas busquedas a la vez sin trabarse (por defecto atiende solo 4 al mismo tiempo).
