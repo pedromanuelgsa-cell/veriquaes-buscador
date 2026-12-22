@@ -9,6 +9,14 @@
   var IA = 'https://veriquaes.com';
   var urls = document.getElementById('urls');
   if (!urls || !window.postMessage || !urls.querySelector('article.result')) return;
+  // Si lo único que hay es Wikipedia, vq-respaldo.js sigue la búsqueda en Brave: el recuadro no se muestra.
+  // (misma condición que en vq-respaldo.js; las búsquedas con "!" no derivan)
+  var q0 = (new URLSearchParams(location.search).get('q') || (document.querySelector('input[name=q]') || {}).value || '').trim();
+  if (q0 && !/^!/.test(q0) && !document.querySelector('.answer') &&
+      ![].some.call(document.querySelectorAll('article.result'), function (r) {
+        var l = r.querySelector('h3 a, a.url_header, a[href]');
+        return !l || !/(^|\.)wikipedia\.org$/.test(l.hostname);
+      })) return;
   var LANG = (document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
   var S = {
     es: ['Respuesta IA VQ', 'Resumen privado de estos resultados, hecho en tu equipo. Gratis e ilimitado.'],
