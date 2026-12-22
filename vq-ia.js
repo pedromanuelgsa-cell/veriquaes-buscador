@@ -29,12 +29,17 @@
   }
   function visible(a) { return !a.hidden && a.offsetParent !== null; }
   function resultados() {
+    // 22 dic: solo 4 resultados con resumen corto y sin videos/links raros: en PC sin placa de video
+    // (IA por procesador) menos texto = la respuesta empieza mucho antes.
     var out = [], arts = urls.querySelectorAll('article.result');
-    for (var i = 0; i < arts.length && out.length < 6; i++) {
+    for (var i = 0; i < arts.length && out.length < 4; i++) {
       var a = arts[i]; if (!visible(a)) continue;
       var h = a.querySelector('h3 a, a.url_header'), c = a.querySelector('p.content');
-      if (!h || !h.href) continue;
-      out.push({ t: (h.textContent || '').trim(), u: h.href, s: c ? (c.textContent || '').trim() : '' });
+      if (!h || !h.href || !/^https?:\/\//.test(h.href)) continue;
+      if (/(^|\.)youtube\.com\//.test(h.href) && out.length >= 2) continue;
+      var txt = c ? (c.textContent || '').trim() : '';
+      if (!txt && out.length >= 2) continue; // sin resumen no aporta
+      out.push({ t: (h.textContent || '').trim().slice(0, 120), u: h.href, s: txt.slice(0, 260) });
     }
     return out;
   }
