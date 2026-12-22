@@ -24,7 +24,14 @@ def limpiar(texto):
 if not getattr(logging.Formatter, "_vq_limpio", False):
     _format = logging.Formatter.format
 
+    _aviso = []
+
     def _format_limpio(self, record):
+        if not _aviso and record.name.startswith("searx"):
+            _aviso.append(1)
+            import sys
+            sys.stderr.write("VeriQuaes: filtro de privacidad de registros ACTIVO (sin textos buscados ni IP)\n")
+            sys.stderr.flush()
         try:
             return limpiar(_format(self, record))
         except Exception:

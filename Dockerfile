@@ -20,9 +20,15 @@ COPY vq-ia.js /tmp/
 # Respaldo: si una busqueda vuelve vacia (motores caidos), sigue sola en Brave Search
 COPY vq-respaldo.js /tmp/
 
-# Privacidad en los registros: limpia textos buscados e IPs de cada linea de log
-COPY vq_logfilter.py /usr/lib/python3.14/site-packages/vq_logfilter.py
-RUN echo "import vq_logfilter" > /usr/lib/python3.14/site-packages/vq_logfilter.pth
+# Privacidad en los registros: limpia textos buscados e IPs de cada linea de log.
+# SearXNG corre en su propio entorno (.venv), asi que se instala en todos los site-packages.
+COPY vq_logfilter.py /tmp/vq_logfilter.py
+RUN set -eux; \
+    for d in $(find /usr /opt -type d -name site-packages 2>/dev/null); do \
+      cp /tmp/vq_logfilter.py "$d/vq_logfilter.py"; \
+      echo "import vq_logfilter" > "$d/vq_logfilter.pth"; \
+    done; \
+    ls /usr/local/searxng/.venv/lib/python*/site-packages/vq_logfilter.pth
 
 RUN set -eux; \
     S=/usr/local/searxng/searx; \
