@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prueba del índice de VeriQuaes</title>
+<style>:root{color-scheme:dark}body{margin:0;background:#0e0c09;color:#f3ecdc;font:18px/1.6 system-ui,sans-serif}main{max-width:40rem;margin:auto;padding:32px 16px}h1{font:600 30px/1.15 Georgia,serif}ul{list-style:none;padding:0}li{padding:10px 0;border-top:1px solid #3a3222}#f{font-size:22px;font-weight:700}.si{color:#8fd19e}.no{color:#f0a070}</style></head><body><main>
+<h1>Prueba del índice</h1><p id="f">Probando…</p><ul id="l"></ul>
+<script type="module">
+const l = document.getElementById('l'), f = document.getElementById('f'); let mal = 0;
+const pone = (ok, t) => { const i = document.createElement('li'); i.className = ok ? 'si' : 'no'; i.textContent = (ok ? '✓ ' : '✗ ') + t; l.append(i); if (!ok) mal++ };
+const base = new URL('./', location.href).href;
+try {
+  const e = await (await fetch('/estado.json', { cache: 'no-store' })).json();
+  const { decidir } = await import('./buscar.js');
+  const traer = async x => { const r = await fetch(base + x); if (!r.ok) throw Error('falta ' + x); return x.endsWith('.gz') ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json() : r.json() };
+  const prueba = async (q, ok, t) => { try { const r = await decidir(q, 'es', traer, { idiomas: ['es'], rapido: true }); await r.completar(5); pone(ok(r), t) } catch (x) { pone(false, t + ' (' + x.message + ')') } };
+  await prueba('simón bolívar', r => r.alcanza && r.res[0].t == 'Simón Bolívar' && r.res.length == 5, '«simón bolívar» da resultados propios');
+  await prueba('mercado libre', r => r.sitio?.u == 'https://www.mercadolibre.com/', '«mercado libre» lleva al sitio oficial');
+  await prueba('fotosíntesis', r => r.alcanza && r.res[0].t == 'Fotosíntesis', '«fotosíntesis» da resultados propios');
+  await prueba('clima mar del plata', r => !r.alcanza, '«clima mar del plata» queda para Brave');
+  const v = await fetch('./vq.js'); pone(v.ok && v.headers.get('access-control-allow-origin') == '*', 'El buscador tiene permiso para leer el índice');
+  f.className = mal ? 'no' : 'si';
+  f.textContent = mal ? 'Hay ' + mal + ' problema(s). No lo enciendas: mandame una captura.' : 'Todo bien. El índice está ' + (e.activo ? 'ENCENDIDO.' : 'APAGADO, como corresponde antes de encenderlo.');
+} catch (x) { f.className = 'no'; f.textContent = 'No funciona (' + x.message + '). Mandame una captura.' }
+</script></main></body></html>

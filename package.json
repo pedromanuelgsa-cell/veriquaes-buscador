@@ -1,0 +1,6 @@
+{
+  "name": "veriquaes-buscador",
+  "private": true,
+  "description": "Solo para que Cloudflare publique el indice con una version fija de wrangler. El buscador no usa Node.",
+  "devDependencies": { "wrangler": "4.177.0" }
+}

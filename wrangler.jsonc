@@ -1,0 +1,15 @@
+{
+  // Índice propio (carpeta indice/). Render no usa este archivo: el buscador se arma con el Dockerfile.
+  // El nombre tiene que ser igual al del Worker en Cloudflare.
+  "name": "veriquaes-buscador",
+  "main": "indice/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "build": { "command": "sh indice/preparar.sh" },
+  "assets": { "directory": "./indice/publico", "binding": "ASSETS", "run_worker_first": ["/estado.json"] },
+  // Sin registros de pedidos.
+  "observability": { "enabled": false },
+  // La variable ACTIVO y el dominio se ponen en el panel y no se pisan al volver a publicar.
+  "keep_vars": true
+}

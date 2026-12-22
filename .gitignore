@@ -1,0 +1,5 @@
+indice/publico/
+indice/*.tar
+node_modules/
+.wrangler/
+indice/*.parcial
