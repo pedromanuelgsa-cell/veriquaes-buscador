@@ -20,6 +20,10 @@ COPY vq-ia.js /tmp/
 # Respaldo: si una busqueda vuelve vacia (motores caidos), sigue sola en Brave Search
 COPY vq-respaldo.js /tmp/
 
+# Privacidad en los registros: limpia textos buscados e IPs de cada linea de log
+COPY vq_logfilter.py /usr/lib/python3.14/site-packages/vq_logfilter.py
+RUN echo "import vq_logfilter" > /usr/lib/python3.14/site-packages/vq_logfilter.pth
+
 RUN set -eux; \
     S=/usr/local/searxng/searx; \
     T=$S/templates/simple; \
