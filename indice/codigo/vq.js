@@ -18,7 +18,7 @@ function persona() { // idioma de la persona: el del navegador, o español si vi
   if (/^America\/(Argentina|Buenos_Aires|Montevideo|Santiago|Asuncion|La_Paz|Lima|Bogota|Caracas|Guayaquil|Mexico_City|Monterrey|Tijuana|Costa_Rica|Panama|Guatemala|El_Salvador|Tegucigalpa|Managua|Havana|Santo_Domingo)|^Europe\/Madrid|^Atlantic\/Canary/.test(z)) return 'es';
   return (navigator.language || 'es').slice(0, 2).toLowerCase();
 }
-export async function iniciar({ q, base, idiomas, senal, poco }) {
+export async function iniciar({ q, base, idiomas, senal, poco, lengua }) {
   const baja = async f => {
     const r = await fetch(base + f, { credentials: 'omit', signal: senal });
     if (!r.ok) throw Error(f);
@@ -31,7 +31,7 @@ export async function iniciar({ q, base, idiomas, senal, poco }) {
   if (!r.alcanza || senal.aborted) return false;
   const donde = document.getElementById('urls') || document.getElementById('results');
   if (!donde) return false;
-  const t = T[(navigator.language || 'es').slice(0, 2).toLowerCase()] || T.en, caja = el('section', 'vqp'), lista = el('ol'), cab = el('div', 'vqp-c');
+  const t = T[lengua || (navigator.language || 'es').slice(0, 2).toLowerCase()] || T.en, caja = el('section', 'vqp'), lista = el('ol'), cab = el('div', 'vqp-c');
   caja.setAttribute('aria-label', t.prop);
   const br = enlace('https://search.brave.com/search?q=' + encodeURIComponent(q), t.brave); br.title = t.av;
   cab.append(el('b', '', t.prop), br, enlace(base + 'fuentes.html', t.src));
