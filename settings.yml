@@ -3,8 +3,8 @@
 use_default_settings:
   engines:
     keep_only:
-      - brave
       - wikipedia
+      - brave
       - brave.images
       - brave.news
       - brave.videos
@@ -73,11 +73,21 @@ outgoing:
 
 engines:
   # 22 dic, medido en vivo desde Render (plan gratis):
+  #  - Brave WEB: QUITADO. Brave ahora entrega sus resultados web con la direccion oculta (/go/v1/...):
+  #    cada clic caia en una pagina de Brave "Check this link" y no se sabia de que sitio era el resultado.
+  #    Es una medida de Brave contra los metabuscadores: no la esquivamos. La web sigue en Brave Search
+  #    (vq-respaldo.js), donde los enlaces abren directo. Imagenes, videos y noticias traen la direccion real.
   #  - Bing y Yahoo: QUITADOS, devolvian resultados falsos (en frances hasta porno). No volver a ponerlos.
   #  - DuckDuckGo, Wikidata y Currency: no respondian y sumaban 2 a 3 segundos de espera a cada busqueda.
   #  - Qwant y Reuters: rechazan la IP del servidor.
   #  - Wikinews: noticias viejas y sin relacion con lo buscado.
-  # Sin resultados, vq-respaldo.js sigue la busqueda en Brave Search (web, imagenes, videos o noticias).
   # Con otro servidor (otra IP) conviene volver a probar DuckDuckGo, Qwant y Wikidata.
+  # apagado, no borrado: imagenes, noticias y videos usan su conexion (sin esta entrada SearXNG no arranca)
   - name: brave
+    disabled: true
+  - name: brave.images
+    disabled: false
+  - name: brave.news
+    disabled: false
+  - name: brave.videos
     disabled: false

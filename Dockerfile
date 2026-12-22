@@ -49,13 +49,6 @@ RUN set -eux; \
           $ST/img/searxng.svg.gz $ST/img/searxng.svg.br $ST/img/favicon.svg.gz $ST/img/favicon.svg.br; \
     chown -R 977:977 /etc/searxng
 
-# Brave devuelve algunos links como "/go/v1/..." (relativos): sin este parche salen rotos (http:///go/...).
-# Si Brave cambia el archivo, el parche no se aplica y se avisa en el log (el despliegue sigue).
-RUN set -eux; \
-    B=/usr/local/searxng/searx/engines/brave.py; \
-    sed -i 's|url=result.get("url", ""),|url=("https://search.brave.com" + result.get("url", "") if str(result.get("url", "")).startswith("/") else result.get("url", "")),|' $B; \
-    (grep -c 'https://search.brave.com" + result.get' $B && echo "VeriQuaes: parche de links de Brave aplicado") || echo "VeriQuaes: AVISO parche de links de Brave NO aplicado"
-
 # Escuchar en IPv4 (algunos hostings no tienen IPv6 interno). Puerto 8080.
 # Mas busquedas a la vez sin trabarse (por defecto atiende solo 4 al mismo tiempo).
 ENV GRANIAN_HOST=0.0.0.0 \

@@ -42,7 +42,7 @@
     var out = [], arts = urls.querySelectorAll('article.result');
     for (var i = 0; i < arts.length && out.length < 4; i++) {
       var a = arts[i]; if (!visible(a)) continue;
-      var h = a.querySelector('h3 a, a.url_header'), c = a.querySelector('p.content');
+      var h = a.querySelector('h3 a') || a.querySelector('a.url_header'), c = a.querySelector('p.content');
       if (!h || !h.href || !/^https?:\/\//.test(h.href)) continue;
       if (/(^|\.)youtube\.com\//.test(h.href) && out.length >= 2) continue;
       var txt = c ? (c.textContent || '').trim() : '';

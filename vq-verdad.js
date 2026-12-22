@@ -1,10 +1,3 @@
-// Arreglo: links relativos de Brave ("/go/v1/...") que salen como http:///go/... se completan aquí.
-(function () {
-  var a = document.querySelectorAll('a[href^="http:///go/"], a[href^="http://go/"]');
-  for (var i = 0; i < a.length; i++) {
-    a[i].setAttribute('href', 'https://search.brave.com/go/' + a[i].getAttribute('href').replace(/^http:\/\/\/?go\//, ''));
-  }
-})();
 /* VeriQuaes: "Tu algoritmo" + "Etiqueta de verdad"
  * Todo pasa en el navegador de la persona: no se envia nada a ningun servidor.
  * Ajustes guardados en localStorage ("vq-algo"). Datos de rastreadores:
