@@ -25,7 +25,7 @@ Archivos para levantar el buscador propio de VeriQuaes en Render (plan gratis, s
 - `SEARXNG_BASE_URL`: `https://buscar.veriquaes.com/`
 
 ## Notas
-- Para no trabarse con mucho tráfico: motores de respaldo (Yahoo y Google además de Bing, DuckDuckGo, Brave, Qwant), tiempo máximo
+- Para no trabarse con mucho tráfico: motores de respaldo (Yahoo además de Bing, DuckDuckGo, Brave, Qwant; sin Google), tiempo máximo
   por motor 2,5 s (5 s tope) y 16 búsquedas a la vez (`GRANIAN_BLOCKING_THREADS`). Si un motor bloquea al servidor, SearXNG lo pausa solo.
 - Plan gratis de Render: se duerme tras 15 min sin visitas; un ping de cron-job.org cada 10 min lo evita.
 - SearXNG no guarda búsquedas ni registros de usuarios. Licencia AGPL-3.0: se mantiene el "Powered by SearXNG" del pie.

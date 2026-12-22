@@ -8,7 +8,6 @@ use_default_settings:
       - bing
       - qwant
       - yahoo
-      - google
       - wikipedia
       - wikidata
       - brave.images
@@ -17,7 +16,6 @@ use_default_settings:
       - brave.news
       - bing news
       - duckduckgo news
-      - google news
       - qwant news
       - wikinews
       - reuters
@@ -96,11 +94,8 @@ engines:
   # (si alguno bloquea al servidor, SearXNG lo pausa solo y sigue con los demas)
   - name: yahoo
     disabled: false
-  - name: google
-    disabled: false
   # noticias: mas fuentes porque Brave y DuckDuckGo suelen bloquear la IP del servidor
-  - name: google news
-    disabled: false
+  # (sin Google: ni buscador ni noticias consultan a Google)
   - name: qwant news
     disabled: false
   - name: wikinews
