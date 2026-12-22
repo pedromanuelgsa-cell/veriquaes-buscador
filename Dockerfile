@@ -33,6 +33,7 @@ RUN set -eux; \
     done; \
     ls /usr/local/searxng/.venv/lib/python*/site-packages/vq_logfilter.pth
 
+# El <style> tapa el cartel de "no hay resultados" mientras se consulta el indice; si los scripts fallan, aparece solo a los 6 segundos.
 RUN set -eux; \
     S=/usr/local/searxng/searx; \
     T=$S/templates/simple; \
@@ -44,7 +45,7 @@ RUN set -eux; \
     cp /tmp/logo-vq.svg $T/searxng-wordmark.min.svg; \
     cp /tmp/logo-vq.svg $ST/img/searxng.svg; \
     cp /tmp/favicon.svg $ST/img/favicon.svg; \
-    sed -i 's|</head>|  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-verdad.js'"'"') }}?v=20261222b"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-ia.js'"'"') }}?v=20261222b"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-indice.js'"'"') }}?v=20261222b"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-respaldo.js'"'"') }}?v=20261222b"></script>\n</head>|' $T/base.html; \
+    sed -i 's|</head>|  <style>#urls .dialog-error-block{animation:vq-cartel 0s 6s both}.vq-listo #urls .dialog-error-block{animation:none}@keyframes vq-cartel{from{visibility:hidden}to{visibility:visible}}</style>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-verdad.js'"'"') }}?v=20261222c"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-ia.js'"'"') }}?v=20261222c"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-indice.js'"'"') }}?v=20261222c"></script>\n  <script defer src="{{ url_for('"'"'static'"'"', filename='"'"'vq-respaldo.js'"'"') }}?v=20261222c"></script>\n</head>|' $T/base.html; \
     cp /tmp/vq-verdad.js /tmp/vq-datos.txt /tmp/vq-ia.js /tmp/vq-indice.js /tmp/vq-respaldo.js $ST/; \
     gzip -9 -k -f $ST/vq-verdad.js; gzip -9 -k -f $ST/vq-ia.js; gzip -9 -k -f $ST/vq-indice.js; gzip -9 -k -f $ST/vq-respaldo.js; gzip -9 -k -f $ST/vq-datos.txt; \
     for f in $ST/sxng-ltr.min.css $ST/sxng-rtl.min.css; do cat /tmp/veriquaes.css >> $f; done; \

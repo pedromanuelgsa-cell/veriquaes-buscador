@@ -2,6 +2,9 @@
 // Si una búsqueda vuelve sin resultados (motores caídos o saturados), sigue sola en Brave Search
 // al segundo, con un aviso discreto y un botón para quedarse. Corre solo en el navegador.
 (function () {
+  // El cartel rojo de "no hay resultados" sale tapado (estilo en el Dockerfile). Se muestra solo si la persona se queda acá.
+  function mostrarCartel() { document.documentElement.classList.add('vq-listo'); }
+  // true = la búsqueda sigue en Brave
   function iniciar() {
     if (!/\/search/.test(location.pathname)) return;
     var q = (new URLSearchParams(location.search).get('q') || (document.querySelector('input[name=q]') || {}).value || '').trim();
@@ -36,11 +39,13 @@
     d.appendChild(t); d.appendChild(b);
     document.body.appendChild(d);
     var reloj = setTimeout(function () { location.replace(url); }, 1000);
-    b.addEventListener('click', function () { clearTimeout(reloj); d.remove(); });
+    b.addEventListener('click', function () { clearTimeout(reloj); d.remove(); mostrarCartel(); });
     addEventListener('pagehide', function () { clearTimeout(reloj); });
+    return true;
   }
   // Primero el índice propio (vq-indice.js): si mostró resultados, acá no hay nada que hacer. Si no está, falla o tarda, a Brave.
-  function empezar() { Promise.resolve(window.vqIndice).then(function (propio) { if (propio !== true) iniciar(); }, iniciar); }
+  function seguir(propio) { if (propio !== true && !iniciar()) mostrarCartel(); }
+  function empezar() { Promise.resolve(window.vqIndice).then(seguir, seguir); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', empezar); else empezar();
 })();
 
@@ -53,12 +58,12 @@
     var n = document.querySelectorAll('article.result').length;
     if (!n || n >= 5) return;                   // con 0 ya deriva el respaldo de arriba
     var L = (document.documentElement.lang || 'es').slice(0, 2);
-    var T = { es: ['Pocas noticias por ahora. Probá también en Brave News (sin rastreo):', 'Ver en Brave News'],
-              fr: ['Peu d’actualités pour l’instant. Essayez aussi Brave News (sans pistage) :', 'Voir sur Brave News'],
-              pt: ['Poucas notícias por enquanto. Tente também no Brave News (sem rastreio):', 'Ver no Brave News'],
-              de: ['Noch wenige Nachrichten. Probiere auch Brave News (ohne Tracking):', 'Auf Brave News ansehen'],
-              ar: ['أخبار قليلة حاليًا. جرّب أيضًا Brave News (بدون تتبّع):', 'عرض في Brave News'] }[L] ||
-            ['Few news results for now. Also try Brave News (tracker-free):', 'Open Brave News'];
+    var T = { es: ['Pocas noticias por ahora. Probá también en Brave News:', 'Ver en Brave News'],
+              fr: ['Peu d’actualités pour l’instant. Essayez aussi Brave News :', 'Voir sur Brave News'],
+              pt: ['Poucas notícias por enquanto. Tente também no Brave News:', 'Ver no Brave News'],
+              de: ['Noch wenige Nachrichten. Probiere auch Brave News:', 'Auf Brave News ansehen'],
+              ar: ['أخبار قليلة حاليًا. جرّب أيضًا Brave News:', 'عرض في Brave News'] }[L] ||
+            ['Few news results for now. Also try Brave News:', 'Open Brave News'];
     var d = document.createElement('div'); d.className = 'vq-respaldo'; d.setAttribute('role', 'status');
     var t = document.createElement('span'); t.textContent = T[0] + ' ';
     var a = document.createElement('a'); a.href = 'https://search.brave.com/news?q=' + encodeURIComponent(q);
