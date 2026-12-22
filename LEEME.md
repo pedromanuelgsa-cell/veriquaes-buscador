@@ -30,3 +30,9 @@ Archivos para levantar el buscador propio de VeriQuaes en Render (plan gratis, s
 - Plan gratis de Render: se duerme tras 15 min sin visitas; un ping de cron-job.org cada 10 min lo evita.
 - SearXNG no guarda búsquedas ni registros de usuarios. Licencia AGPL-3.0: se mantiene el "Powered by SearXNG" del pie.
 - Probado: arranca usando ~96 MB de RAM (Render gratis da 512 MB). Las perillas no agregan carga al servidor.
+
+## Licencia y seguridad
+- **Licencia: GNU AGPL-3.0** (ver `LICENSE`). El buscador se construye sobre SearXNG (AGPL-3.0) y se ofrece como servicio en red,
+  por lo que el código fuente de esta instancia, incluidos nuestros cambios, es público y queda bajo la misma licencia.
+- Datos de rastreadores (`vq-datos.txt`): WhoTracks.me (Ghostery), CC BY 4.0, con la atribución indicada arriba.
+- Reportar vulnerabilidades: ver [`SECURITY.md`](SECURITY.md) (contacto@veriquaes.com).
