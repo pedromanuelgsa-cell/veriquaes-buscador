@@ -1,6 +1,6 @@
 // VeriQuaes: respaldo automático dentro del buscador (14 dic 2026).
 // Si una búsqueda vuelve sin resultados (motores caídos o saturados), sigue sola en Brave Search
-// a los 1,5 segundos, con un aviso discreto y un botón para quedarse. Corre solo en el navegador.
+// al segundo, con un aviso discreto y un botón para quedarse. Corre solo en el navegador.
 (function () {
   function iniciar() {
     if (!/\/search/.test(location.pathname)) return;
@@ -29,7 +29,7 @@
     var b = document.createElement('button'); b.type = 'button'; b.textContent = M[1];
     d.appendChild(t); d.appendChild(b);
     document.body.appendChild(d);
-    var reloj = setTimeout(function () { location.replace(url); }, 1500);
+    var reloj = setTimeout(function () { location.replace(url); }, 1000);
     b.addEventListener('click', function () { clearTimeout(reloj); d.remove(); });
     addEventListener('pagehide', function () { clearTimeout(reloj); });
   }

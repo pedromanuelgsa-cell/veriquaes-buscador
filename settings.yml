@@ -3,21 +3,12 @@
 use_default_settings:
   engines:
     keep_only:
-      - duckduckgo
       - brave
-      - qwant
       - wikipedia
-      - wikidata
       - brave.images
-      - duckduckgo images
       - brave.news
-      - duckduckgo news
-      - qwant news
-      - wikinews
-      - reuters
       - brave.videos
       - openstreetmap
-      - currency
 
 general:
   debug: false
@@ -42,11 +33,15 @@ brand:
 
 search:
   safe_search: 1
-  autocomplete: "duckduckgo"
+  # DuckDuckGo no responde a este servidor; Wikipedia si
+  autocomplete: "wikipedia"
   autocomplete_min: 3
   default_lang: "auto"
   formats:
     - html
+  # si Brave dice "demasiadas peticiones", dejarlo descansar 15 minutos (mientras, responde al instante)
+  suspended_times:
+    SearxEngineTooManyRequests: 900
 
 server:
   # secret_key y base_url se cargan desde variables de entorno en Render:
@@ -77,25 +72,12 @@ outgoing:
   pool_maxsize: 20
 
 engines:
-  # 22 dic: Bing y Yahoo (que usa Bing) QUITADOS: desde la IP del servidor devolvian resultados falsos
-  # (solo la primera palabra en ingles; en frances turismo, bolsa e incluso porno). Mejor nada que basura:
-  # si no hay resultados, vq-respaldo.js sigue la busqueda en Brave Search.
-  - name: duckduckgo
-    disabled: false
-    weight: 2.0
+  # 22 dic, medido en vivo desde Render (plan gratis):
+  #  - Bing y Yahoo: QUITADOS, devolvian resultados falsos (en frances hasta porno). No volver a ponerlos.
+  #  - DuckDuckGo, Wikidata y Currency: no respondian y sumaban 2 a 3 segundos de espera a cada busqueda.
+  #  - Qwant y Reuters: rechazan la IP del servidor.
+  #  - Wikinews: noticias viejas y sin relacion con lo buscado.
+  # Sin resultados, vq-respaldo.js sigue la busqueda en Brave Search (web, imagenes, videos o noticias).
+  # Con otro servidor (otra IP) conviene volver a probar DuckDuckGo, Qwant y Wikidata.
   - name: brave
-    disabled: false
-    weight: 3.0
-  - name: qwant
-    disabled: false
-    weight: 2.0
-  # respaldo: mas motores para no depender de uno solo
-  # (si alguno bloquea al servidor, SearXNG lo pausa solo y sigue con los demas)
-  # noticias: mas fuentes porque Brave y DuckDuckGo suelen bloquear la IP del servidor
-  # (sin Google: ni buscador ni noticias consultan a Google)
-  - name: qwant news
-    disabled: false
-  - name: wikinews
-    disabled: false
-  - name: reuters
     disabled: false
