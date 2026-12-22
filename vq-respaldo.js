@@ -8,7 +8,13 @@
     if (!q || /^!/.test(q)) return;            // los !atajos de SearXNG se respetan
     // Con resultados web, o una respuesta directa (ej. cambio de moneda), nada que hacer.
     // Una ficha de Wikipedia sola no alcanza: igual se sigue en Brave.
-    if (document.querySelector('article.result, .answer')) return;
+    // Tampoco alcanza si lo único que hay son artículos de Wikipedia (ej. "hola").
+    if (document.querySelector('.answer')) return;
+    var otros = [].some.call(document.querySelectorAll('article.result'), function (r) {
+      var l = r.querySelector('h3 a, a.url_header, a[href]');
+      return !l || !/(^|\.)wikipedia\.org$/.test(l.hostname);
+    });
+    if (otros) return;
     // El aviso va en el idioma del navegador: la interfaz sale siempre en español por defecto.
     var L = (navigator.language || document.documentElement.lang || 'es').slice(0, 2).toLowerCase();
     var M = {
