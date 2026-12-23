@@ -18,9 +18,11 @@ Archivos para levantar el buscador propio de VeriQuaes en Render (plan gratis, s
 - `vq-indice.js`: antes de seguir a Brave, prueba con el **índice propio en español** (indice.veriquaes.com). Si está apagado, falla o
   tarda más de 3 segundos, todo sigue como siempre. Para sacarlo del todo: `ACTIVO = false`.
 - `indice/`, `wrangler.jsonc`, `package.json`: el índice, que publica **Cloudflare** (Render no los usa). `indice/preparar.sh` baja los datos de
-  la rama `indice-datos`. Se enciende con la variable `ACTIVO = si` del Worker y se apaga con `no`. Al cambiar `indice/codigo/vq.js`,
-  subir el número `?c=` en vq-indice.js; al cambiar los datos o `buscar.js`, cambiar la versión (`V` en preparar.sh y `VERSION` en worker.js): los
-  navegadores guardan esos archivos 30 días.
+  la rama `indice-datos`. Se enciende con la variable `ACTIVO = si` del Worker y se apaga con `no`. Los navegadores guardan
+  esos archivos 30 días: al cambiar algo de `indice/codigo/` o las respuestas, subir `c1` a `c2` en `CAPA` (comun.js) y en `CODIGO` (vq-indice.js);
+  al cambiar los datos grandes, la versión (`V` en preparar.sh y `VERSION` en worker.js).
+- `indice/respuestas.tar.gz` + `indice/codigo/comun.js`: respuestas para lo que más se busca (guías propias, sitios elegidos a mano, recetas de
+  Wikilibros, significados de Wikcionario, capitales). Van antes que el índice. Lo de clima, precios, noticias y deportes sigue en Brave.
 - `vq-datos.txt`: rastreadores y categoría de ~14.000 sitios.
   Fuente: WhoTracks.me (Ghostery), datos de 2026-11, licencia CC BY 4.0 (https://whotracks.me).
   Para actualizar: bajar `sites.csv` (global) y `site_categories.csv` del mes nuevo y regenerar con `build_datos.py`.

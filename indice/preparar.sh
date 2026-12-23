@@ -17,5 +17,9 @@ if [ ! -f "$D/es/meta.json" ]; then
   mkdir -p "$D"; tar -xf datos.tar -C "$D"; rm datos.tar
 fi
 cp codigo/_headers publico/_headers
-cp codigo/vq.js codigo/buscar.js codigo/fuentes.html codigo/prueba.html "$D/"
+cp codigo/vq.js codigo/buscar.js codigo/comun.js codigo/fuentes.html codigo/prueba.html "$D/"
+# respuestas preparadas (guías, sitios, recetas, diccionario) y el código, en su propia carpeta: cambia de nombre cuando cambia algo
+C=$(sed -n "s/^export const CAPA = '\([a-z0-9]*\)'.*/\1/p" codigo/comun.js); test -n "$C"
+rm -rf "$D/$C"; mkdir "$D/$C"; tar -xzf respuestas.tar.gz -C "$D/$C"
+cp codigo/vq.js codigo/buscar.js codigo/comun.js codigo/fuentes.html "$D/$C/"
 echo "archivos: $(find publico -type f | wc -l) (tope gratis 20000)"

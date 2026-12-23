@@ -67,10 +67,12 @@ const SERVICIO=/\b(sitio web|pagina web|portal|plataforma|red social|tienda|banc
 // Idioma automático: si las palabras no lo delatan, prueba el de la persona y después los otros; gana el que alcanza o el que mejor cubre.
 export async function buscarAuto(q,def,traer,k=10,fijo=''){const r=await decidir(q,def,traer,{fijo});await r.completar(k);return r}
 // Lo mismo sin bajar las demás fichas. `idiomas`: los que están activos. `rapido`: si ya se sabe que no alcanza, ni baja el índice.
-export async function decidir(q,def,traer,{fijo='',idiomas=['es','en','fr'],rapido=false}={}){const k=10,nada=m=>({res:[],alcanza:false,motivo:m,completar:async()=>{}});
+export async function decidir(q,def,traer,{fijo='',idiomas=['es','en','fr'],rapido=false,comun=null,pais}={}){const k=10,nada=m=>({res:[],alcanza:false,motivo:m,completar:async()=>{}});
   const l=fijo||idioma(q,def),segura=fijo||(norm(q).match(/[\p{L}]+/gu)||[]).some(x=>VACIAS[l].has(x))||/[ñ¿¡çœêèù]/i.test(q);
   if(!idiomas.includes(l))return nada('idioma sin índice');
-  const S=await sitio(q,l,traer).catch(()=>null);
+  // Lo que más se busca tiene respuesta preparada (comun.js): va primero.
+  const [C,S]=await Promise.all([comun&&l=='es'?comun(q,traer,pais).catch(()=>null):null,sitio(q,l,traer).catch(()=>null)]);
+  if(C)return{...nada('respuesta preparada'),alcanza:true,comun:C,l};
   if(S){ // ¿el sitio es lo que se busca? Dominio escrito; la página más conocida con ese nombre es la del sitio;
   // o marca de varias palabras igual a un dominio muy enlazado (A) o sin otra página con ese nombre (Mont Blanc, Marie Curie no entran).
     const r=await buscar(S.q,l,traer,k);r.l=l;
