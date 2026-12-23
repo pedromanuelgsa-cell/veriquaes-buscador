@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  var ACTIVO = true, ORIGEN = 'https://indice.veriquaes.com', TOPE = 3000;
+  var ACTIVO = true, ORIGEN = 'https://indice.veriquaes.com', TOPE = 3000, CODIGO = 'c1/';
   var p = new URLSearchParams(location.search);
   var campo = document.querySelector('input[name=q]');
   var q = (p.get('q') || (campo && campo.value) || '').trim();
@@ -23,9 +23,9 @@
     .then(function (e) {
       if (!e.activo || !/^[\w-]+$/.test(e.version)) return false;
       var base = ORIGEN + '/v/' + e.version + '/';
-      import(base + 'buscar.js').catch(function () {});   // se baja a la vez que vq.js, que lo usa
-      // al cambiar vq.js, subir c: los navegadores lo guardan 30 días
-      return import(base + 'vq.js?c=2').then(function (m) {
+      import(base + CODIGO + 'comun.js').catch(function () {}); import(base + CODIGO + 'buscar.js').catch(function () {});   // se baja a la vez que vq.js, que lo usa
+      // los navegadores guardan estos archivos 30 días: si cambian, van en otra carpeta (CODIGO acá, CAPA en comun.js)
+      return import(base + CODIGO + 'vq.js').then(function (m) {
         return m.iniciar({ q: q, base: base, idiomas: e.idiomas, senal: corte.signal, lengua: lengua, poco: !!red.saveData || red.effectiveType === '3g' });
       });
     }).then(function (ok) { if (ok) clearTimeout(reloj); return ok; }, function () { return false; });   // ya se muestra: que termine de bajar el resto
