@@ -1,0 +1,1 @@
+Datos del indice propio de VeriQuaes en 'fr' (diciembre de 2026). Los baja Cloudflare al armar el Worker veriquaes-indice-fr: no borrar esta rama. Titulos y extractos de Wikipedia y Wikivoyage, CC BY-SA 4.0; sitios de Wikidata, CC0.
