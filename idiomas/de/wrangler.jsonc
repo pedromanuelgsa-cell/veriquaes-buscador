@@ -1,0 +1,12 @@
+{
+  // Indice propio en otro idioma (de): solo archivos fijos, sin codigo. Va en un Worker aparte porque cada uno admite 20.000 archivos gratis.
+  // En Cloudflare: el nombre del Worker tiene que ser igual a este y la carpeta raiz (Root directory), idiomas/de
+  "name": "veriquaes-indice-de",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "indice.veriquaes.com/v/2026-12/de/*", "zone_name": "veriquaes.com" }],
+  "build": { "command": "sh preparar.sh de" },
+  "assets": { "directory": "./publico" },
+  "observability": { "enabled": false }
+}

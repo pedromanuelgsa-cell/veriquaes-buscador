@@ -1,7 +1,7 @@
 // Respuestas para lo que más se busca: sitios y herramientas elegidos a mano, guías propias, recetas, significados y capitales.
 // Funciona igual que el índice: la búsqueda se convierte acá en un número de archivo; el servidor nunca la recibe.
 import { norm, raiz, fnv } from './buscar.js';
-export const CAPA = 'c1', PARTES_G = 64, PARTES_W = 256;   // si cambian los datos, subir CAPA: los navegadores guardan los archivos 30 días
+export const CAPA = 'c2', PARTES_G = 64, PARTES_W = 256;   // si cambian los datos, subir CAPA: los navegadores guardan los archivos 30 días
 const RELLENO = new Set('a al de del el la las lo los un una unos unas en por con para mi mis tu tus su sus me te se es son y o'.split(' '));
 const texto = s => norm(s.replace(/ñ/gi, 'ñ').normalize('NFC')).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 export const compacta = s => norm(s).replace(/[^\p{L}\p{N}]/gu, '');

@@ -15,12 +15,16 @@ Archivos para levantar el buscador propio de VeriQuaes en Render (plan gratis, s
   descargado una sola vez para el sitio y el buscador. Necesita que el sitio con IA VQ ya esté publicado en veriquaes.com.
 - `vq-respaldo.js`: si no hay resultados web, alrededor de un segundo después sigue en Brave Search, con un aviso y un botón
   "Quedarme". Ahí Brave ve la búsqueda y la IP. Corre solo en el navegador.
-- `vq-indice.js`: antes de seguir a Brave, prueba con el **índice propio en español** (indice.veriquaes.com). Si está apagado, falla o
+- `vq-indice.js`: antes de seguir a Brave, prueba con el **índice propio** (indice.veriquaes.com), en español, inglés, portugués, francés y alemán. Si está apagado, falla o
   tarda más de 3 segundos, todo sigue como siempre. Para sacarlo del todo: `ACTIVO = false`.
 - `indice/`, `wrangler.jsonc`, `package.json`: el índice, que publica **Cloudflare** (Render no los usa). `indice/preparar.sh` baja los datos de
   la rama `indice-datos`. Se enciende con la variable `ACTIVO = si` del Worker y se apaga con `no`. Los navegadores guardan
-  esos archivos 30 días: al cambiar algo de `indice/codigo/` o las respuestas, subir `c1` a `c2` en `CAPA` (comun.js) y en `CODIGO` (vq-indice.js);
+  esos archivos 30 días: al cambiar algo de `indice/codigo/` o las respuestas, subir el número de carpeta (hoy `c2`) en `CAPA` (comun.js) y en `CODIGO` (vq-indice.js);
   al cambiar los datos grandes, la versión (`V` en preparar.sh y `VERSION` en worker.js).
+- `idiomas/en`, `pt`, `fr`, `de`: el índice en los otros idiomas. Cada uno se publica en su propio Worker (`veriquaes-indice-en`, etc.) porque
+  Cloudflare gratis admite 20.000 archivos por Worker. Atienden solo `indice.veriquaes.com/v/2026-12/XX/*`; el resto sigue en `veriquaes-buscador`.
+  Los datos están en las ramas `indice-datos-XX`, fijados por commit y sha256 en `datos.txt`. Si uno falta o falla, sus búsquedas siguen en Brave.
+  Se busca en un solo idioma por vez: el que delatan las palabras o, si no, el de la persona. `ACTIVO = no` apaga todos.
 - `indice/respuestas.tar.gz` + `indice/codigo/comun.js`: respuestas para lo que más se busca (guías propias, sitios elegidos a mano, recetas de
   Wikilibros, significados de Wikcionario, capitales). Van antes que el índice. Lo de clima, precios, noticias y deportes sigue en Brave.
 - `vq-datos.txt`: rastreadores y categoría de ~14.000 sitios.

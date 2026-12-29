@@ -3,3 +3,6 @@ indice/*.tar
 node_modules/
 .wrangler/
 indice/*.parcial
+idiomas/*/publico/
+idiomas/*/*.tar
+idiomas/*/*.parcial

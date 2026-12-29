@@ -1,10 +1,12 @@
 // Muestra los resultados propios dentro del buscador. La cuenta se hace acá, en el navegador: al índice solo se le piden archivos numerados.
-import { decidir } from './buscar.js';
+import { decidir, idioma } from './buscar.js';
 import { comun, CAPA } from './comun.js';
 const T = {
   es: { of: 'Sitio oficial', prop: 'Resultados propios de VeriQuaes', brave: 'Buscar en Brave Search', av: 'Si seguís, Brave ve tu búsqueda y tu IP.', mas: 'Ver más', src: 'Fuentes y licencias', her: 'Herramienta de VeriQuaes', gui: 'Guía de VeriQuaes, escrita con ayuda de IA', ver: 'Leer la guía completa', seg: 'Para seguir', rec: 'Recetas', sig: 'Significado', sin: 'Sinónimos', cap: 'Capital de ', ojo: 'Tené en cuenta: ', otros: 'Más resultados en Brave Search' },
   en: { of: 'Official site', prop: 'VeriQuaes own results', brave: 'Search on Brave Search', av: 'If you continue, Brave sees your search and your IP.', mas: 'Show more', src: 'Sources and licenses', her: 'VeriQuaes tool', gui: 'VeriQuaes guide, written with the help of AI (in Spanish)', ver: 'Read the full guide', seg: 'Read more', rec: 'Recipes', sig: 'Meaning', sin: 'Synonyms', cap: 'Capital of ', ojo: 'Keep in mind: ', otros: 'More results on Brave Search' },
-  fr: { of: 'Site officiel', prop: 'Résultats propres de VeriQuaes', brave: 'Chercher sur Brave Search', av: 'Si vous continuez, Brave voit votre recherche et votre IP.', mas: 'Voir plus', src: 'Sources et licences', her: 'Outil VeriQuaes', gui: 'Guide VeriQuaes, écrit avec l’aide de l’IA (en espagnol)', ver: 'Lire le guide complet', seg: 'Pour aller plus loin', rec: 'Recettes', sig: 'Signification', sin: 'Synonymes', cap: 'Capitale : ', ojo: 'À savoir : ', otros: 'Plus de résultats sur Brave Search' }
+  fr: { of: 'Site officiel', prop: 'Résultats propres de VeriQuaes', brave: 'Chercher sur Brave Search', av: 'Si vous continuez, Brave voit votre recherche et votre IP.', mas: 'Voir plus', src: 'Sources et licences', her: 'Outil VeriQuaes', gui: 'Guide VeriQuaes, écrit avec l’aide de l’IA (en espagnol)', ver: 'Lire le guide complet', seg: 'Pour aller plus loin', rec: 'Recettes', sig: 'Signification', sin: 'Synonymes', cap: 'Capitale : ', ojo: 'À savoir : ', otros: 'Plus de résultats sur Brave Search' },
+  pt: { of: 'Site oficial', prop: 'Resultados próprios do VeriQuaes', brave: 'Buscar no Brave Search', av: 'Se você continuar, o Brave vê sua busca e seu IP.', mas: 'Ver mais', src: 'Fontes e licenças', her: 'Ferramenta do VeriQuaes', gui: 'Guia do VeriQuaes, escrito com ajuda de IA (em espanhol)', ver: 'Ler o guia completo', seg: 'Para continuar', rec: 'Receitas', sig: 'Significado', sin: 'Sinônimos', cap: 'Capital: ', ojo: 'Atenção: ', otros: 'Mais resultados no Brave Search' },
+  de: { of: 'Offizielle Website', prop: 'Eigene Ergebnisse von VeriQuaes', brave: 'Bei Brave Search suchen', av: 'Wenn du weitergehst, sieht Brave deine Suche und deine IP.', mas: 'Mehr anzeigen', src: 'Quellen und Lizenzen', her: 'VeriQuaes-Werkzeug', gui: 'VeriQuaes-Anleitung, mit Hilfe von KI geschrieben (auf Spanisch)', ver: 'Ganze Anleitung lesen', seg: 'Zum Weiterlesen', rec: 'Rezepte', sig: 'Bedeutung', sin: 'Synonyme', cap: 'Hauptstadt: ', ojo: 'Beachte: ', otros: 'Mehr Ergebnisse bei Brave Search' }
 };
 const CSS = `.vqp{margin:0 0 1.5rem}.vqp-c{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:0 0 10px;font-size:14px;opacity:.9}.vqp-c b{color:#e0b04a}
 .vqp ol{list-style:none;margin:0;padding:0}.vqp li{padding:12px 0;border-top:1px solid rgba(214,178,94,.2);overflow-wrap:anywhere}.vqp li.of{border:1px solid rgba(214,178,94,.7);border-radius:10px;padding:12px 16px;margin-bottom:10px}
@@ -12,7 +14,7 @@ const CSS = `.vqp{margin:0 0 1.5rem}.vqp-c{display:flex;flex-wrap:wrap;gap:4px 1
 @media (max-width:50em){.vqp{padding:12px 10px 0}}.vqp button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(214,178,94,.6);background:none;color:inherit;font:inherit;cursor:pointer}`;
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
 const enlace = (u, x) => { const a = el('a', '', x); if (/^https?:\/\//.test(u)) a.href = u; a.rel = 'noopener noreferrer'; return a };
-const fuente = u => { const h = new URL(u).hostname; return /wikipedia\.org$/.test(h) ? 'Wikipedia · CC BY-SA 4.0' : /wikivoyage\.org$/.test(h) ? 'Wikiviajes · CC BY-SA 4.0' : h };
+const fuente = u => { const h = new URL(u).hostname; return /wikipedia\.org$/.test(h) ? 'Wikipedia · CC BY-SA 4.0' : /wikivoyage\.org$/.test(h) ? (h.startsWith('es.') ? 'Wikiviajes' : 'Wikivoyage') + ' · CC BY-SA 4.0' : h };
 const wik = w => 'https://es.wiktionary.org/wiki/' + encodeURIComponent(w.replace(/ /g, '_'));
 /** Dibuja una respuesta preparada (comun.js) en la lista. */
 function preparada(c, t, base, lista) {
@@ -35,29 +37,31 @@ function preparada(c, t, base, lista) {
   }
   if (c.tipo === 'capital') ficha('of', t.cap + c.pais, enlace(c.u, c.t), el('small', '', fuente(c.u)), el('p', '', c.x + '…'));
 }
-function persona() { // idioma de la persona: el del navegador, o español si vive en un lugar donde se habla
-  const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  if ((navigator.languages || []).some(l => /^es\b/i.test(l))) return 'es';
+function persona() { // idioma de la persona: el del lugar donde vive, si ahí se habla español o portugués; si no, el primero de su navegador
+  const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '', suyos = (navigator.languages || [navigator.language || 'es']).map(l => l.slice(0, 2).toLowerCase());
   if (/^America\/(Argentina|Buenos_Aires|Montevideo|Santiago|Asuncion|La_Paz|Lima|Bogota|Caracas|Guayaquil|Mexico_City|Monterrey|Tijuana|Costa_Rica|Panama|Guatemala|El_Salvador|Tegucigalpa|Managua|Havana|Santo_Domingo)|^Europe\/Madrid|^Atlantic\/Canary/.test(z)) return 'es';
-  return (navigator.language || 'es').slice(0, 2).toLowerCase();
+  if (/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Boa_Vista|Araguaina|Santarem|Eirunepe|Noronha)$|^Europe\/Lisbon|^Atlantic\/(Madeira|Azores)/.test(z)) return 'pt';
+  return suyos[0] || 'es';
 }
-export async function iniciar({ q, base, idiomas, senal, poco, lengua }) {
+export async function iniciar({ q, base, idiomas, senal, poco, lengua, fijo = '' }) {
   const baja = async f => {
     const r = await fetch(base + f, { credentials: 'omit', signal: senal });
     if (!r.ok) throw Error(f);
     return f.endsWith('.gz') ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json() : r.json();
   };
   // el tamaño del índice se pide de entrada, mientras se busca el sitio oficial: una ida y vuelta menos
-  const ya = {}; for (const l of idiomas) { ya[l + '/meta.json'] = baja(l + '/meta.json'); ya[l + '/meta.json'].catch(() => {}) }
+  const mio = persona(), l = fijo || idioma(q, mio), ya = {};
+  if (!idiomas.includes(l)) return false;
+  ya[l + '/meta.json'] = baja(l + '/meta.json'); ya[l + '/meta.json'].catch(() => {});
   const traer = f => ya[f] || baja(f);
-  const r = await decidir(q, persona(), traer, { idiomas, rapido: true, comun });
+  const r = await decidir(q, mio, traer, { fijo, idiomas, rapido: true, comun });
   if (!r.alcanza || senal.aborted) return false;
   const donde = document.getElementById('urls') || document.getElementById('results');
   if (!donde) return false;
   const t = T[lengua || (navigator.language || 'es').slice(0, 2).toLowerCase()] || T.en, caja = el('section', 'vqp'), lista = el('ol'), cab = el('div', 'vqp-c');
   caja.setAttribute('aria-label', t.prop);
   const br = enlace('https://search.brave.com/search?q=' + encodeURIComponent(q), t.brave); br.title = t.av;
-  cab.append(el('b', '', t.prop), br, enlace(base + CAPA + '/fuentes.html', t.src));
+  cab.append(el('b', '', t.prop), br, enlace(base + (r.l && r.l !== 'es' ? r.l : CAPA) + '/fuentes.html', t.src));
   const pinta = () => {
     lista.replaceChildren();
     if (r.comun) preparada(r.comun, t, base, lista);

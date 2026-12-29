@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  var ACTIVO = true, ORIGEN = 'https://indice.veriquaes.com', TOPE = 3000, CODIGO = 'c1/';
+  var ACTIVO = true, ORIGEN = 'https://indice.veriquaes.com', TOPE = 3000, CODIGO = 'c2/';
   var p = new URLSearchParams(location.search);
   var campo = document.querySelector('input[name=q]');
   var q = (p.get('q') || (campo && campo.value) || '').trim();
@@ -13,7 +13,7 @@
   function no() { window.vqIndice = Promise.resolve(false); }
   if (!ACTIVO || !/\/search/.test(location.pathname) || !q || /^!/.test(q) || cat !== 'general') return no();
   if ((p.get('pageno') || '1') !== '1' || p.get('time_range')) return no();
-  if (!/^(auto|all|es\b)/.test(idioma)) return no();
+  if (!/^(auto|all|es|en|pt|fr|de)\b/.test(idioma)) return no();
   if (!window.DecompressionStream || /(^|-)2g$/.test(red.effectiveType || '')) return no();   // navegador viejo o conexión muy lenta
   var lengua = (document.documentElement.lang || 'es').slice(0, 2).toLowerCase();   // rótulos: el idioma de la página, no el del navegador
   var corte = new AbortController();
@@ -26,7 +26,7 @@
       import(base + CODIGO + 'comun.js').catch(function () {}); import(base + CODIGO + 'buscar.js').catch(function () {});   // se baja a la vez que vq.js, que lo usa
       // los navegadores guardan estos archivos 30 días: si cambian, van en otra carpeta (CODIGO acá, CAPA en comun.js)
       return import(base + CODIGO + 'vq.js').then(function (m) {
-        return m.iniciar({ q: q, base: base, idiomas: e.idiomas, senal: corte.signal, lengua: lengua, poco: !!red.saveData || red.effectiveType === '3g' });
+        return m.iniciar({ q: q, base: base, idiomas: e.idiomas, senal: corte.signal, lengua: lengua, fijo: /^(auto|all)/.test(idioma) ? '' : idioma.slice(0, 2), poco: !!red.saveData || red.effectiveType === '3g' });
       });
     }).then(function (ok) { if (ok) clearTimeout(reloj); return ok; }, function () { return false; });   // ya se muestra: que termine de bajar el resto
   // Mientras se consulta, si no hay nada para ver, un "Buscando…" discreto.

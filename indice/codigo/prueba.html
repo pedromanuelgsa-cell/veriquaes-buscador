@@ -7,14 +7,21 @@ const pone = (ok, t) => { const i = document.createElement('li'); i.className = 
 const base = new URL('./', location.href).href;
 try {
   const e = await (await fetch('/estado.json', { cache: 'no-store' })).json();
-  const { decidir } = await import('./buscar.js');
+  const CODIGO = 'c2/', { decidir } = await import('./' + CODIGO + 'buscar.js');
   const traer = async x => { const r = await fetch(base + x); if (!r.ok) throw Error('falta ' + x); return x.endsWith('.gz') ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json() : r.json() };
-  const prueba = async (q, ok, t) => { try { const r = await decidir(q, 'es', traer, { idiomas: ['es'], rapido: true }); await r.completar(5); pone(ok(r), t) } catch (x) { pone(false, t + ' (' + x.message + ')') } };
+  const prueba = async (q, ok, t, fijo = 'es') => { try { const r = await decidir(q, fijo, traer, { fijo, rapido: true }); await r.completar(5); pone(ok(r), t) } catch (x) { pone(false, t + ' (' + x.message + ')') } };
   await prueba('simón bolívar', r => r.alcanza && r.res[0].t == 'Simón Bolívar' && r.res.length == 5, '«simón bolívar» da resultados propios');
   await prueba('mercado libre', r => r.sitio?.u == 'https://www.mercadolibre.com/', '«mercado libre» lleva al sitio oficial');
   await prueba('fotosíntesis', r => r.alcanza && r.res[0].t == 'Fotosíntesis', '«fotosíntesis» da resultados propios');
   await prueba('clima mar del plata', r => !r.alcanza, '«clima mar del plata» queda para Brave');
-  const v = await fetch('./vq.js'); pone(v.ok && v.headers.get('access-control-allow-origin') == '*', 'El buscador tiene permiso para leer el índice');
+  // Los otros idiomas van cada uno en su Worker: si uno falta, sus búsquedas siguen en Brave, como siempre. No es una falla.
+  for (const [l, nombre, q, titulo, marca, dir] of [['en', 'Inglés', 'abraham lincoln', 'Abraham Lincoln', 'home depot', 'https://www.homedepot.com/'], ['pt', 'Portugués', 'machado de assis', 'Machado de Assis', 'correios', 'https://www.correios.com.br/'], ['fr', 'Francés', 'victor hugo', 'Victor Hugo', 'la poste', 'https://www.laposte.fr/'], ['de', 'Alemán', 'angela merkel', 'Angela Merkel', 'deutsche bahn', 'https://www.bahn.de/']]) {
+    let hay; try { hay = (await fetch(base + l + '/meta.json', { cache: 'no-store' })).ok } catch (x) { hay = false }
+    if (!hay) { const i = document.createElement('li'); i.textContent = '– ' + nombre + ': todavía no está encendido'; document.getElementById('l').append(i); continue }
+    await prueba(q, r => r.alcanza && r.res[0].t == titulo && r.res.length == 5, nombre + ': «' + q + '» da resultados propios', l);
+    await prueba(marca, r => r.sitio?.u == dir, nombre + ': «' + marca + '» lleva al sitio oficial', l);
+  }
+  const v = await fetch('./' + CODIGO + 'vq.js'); pone(v.ok && v.headers.get('access-control-allow-origin') == '*', 'El buscador tiene permiso para leer el índice');
   f.className = mal ? 'no' : 'si';
   f.textContent = mal ? 'Hay ' + mal + ' problema(s). No lo enciendas: mandame una captura.' : 'Todo bien. El índice está ' + (e.activo ? 'ENCENDIDO.' : 'APAGADO, como corresponde antes de encenderlo.');
 } catch (x) { f.className = 'no'; f.textContent = 'No funciona (' + x.message + '). Mandame una captura.' }
